@@ -1,6 +1,6 @@
 //+------------------------------------------------------------------+
 //|                                                      MainEA.mq5  |
-//|  Candle Range Theory (CRT) EA — PHASES 1+2+3+4+5+6+7 (COMPLETE)  |
+//|  Candle Range Theory (CRT) EA —  (COMPLETE)  |
 //|  Phase 7 adds Backtesting & Optimization reporting: win rate,    |
 //|  profit factor, drawdown, expectancy, average RR, trade          |
 //|  distribution by session, a saved report file, and a Strategy    |
@@ -13,7 +13,7 @@
 //|  Strategy Tester / on a demo account.                             |
 //+------------------------------------------------------------------+
 #property copyright "CRT EA Build"
-#property version   "1.0-complete"
+#property version   "1.00"
 #property strict
 
 #include "Modules/Logger.mqh"
@@ -107,7 +107,7 @@ input double InpDynamicRiskReductionPct = 25.0; // Per consecutive loss, % cut t
 input ulong  InpMagicNumber           = 20260704; // Magic number for this EA's orders
 
 input group "=== Trade Execution (Phase 5) ==="
-input bool   InpEnableLiveTrading     = false;  // MASTER SWITCH — false = signal-only (logs would-be trades, sends nothing)
+input bool   InpEnableLiveTrading     = true;  // MASTER SWITCH — false = signal-only (logs would-be trades, sends nothing)
 input bool   InpUsePartialTP          = true;   // Close part of the position at TP1
 input double InpPartialTPPct          = 50.0;   // % of position to close at TP1
 input bool   InpUseBreakEven          = true;   // Move SL to break-even once triggered
@@ -621,12 +621,12 @@ void DrawKeyLevels(void)
       string tag;
       if(z.isBreaker)
         {
-         clr = z.bullish ? clrDarkOrange : clrDarkSlateBlue; // flipped polarity colours
+         clr = z.bullish ? clrOrange : clrDarkBlue; // flipped polarity colours
          tag = StringFormat("CRT_OB_BRK_%d", i);
         }
       else
         {
-         clr = z.bullish ? clrC0C0FF : clrFFC0C0; // light blue = bullish OB, light red = bearish OB
+         clr = z.bullish ? clrAqua : clrSalmon; // light blue = bullish OB, light red = bearish OB
          tag = StringFormat("CRT_OB_%d", i);
         }
       DrawRectangle(tag, z.time, z.zoneHigh, rightEdge, z.zoneLow, clr,
@@ -640,7 +640,7 @@ void DrawKeyLevels(void)
       FVGZone g;
       if(!g_KeyLevels.FVGs().GetGap(i, g)) continue;
       if(g.filled) continue;
-      color clr = g.bullish ? clrPaleGreen : clrLightPink;
+      color clr = g.bullish ? clrLime : clrMagenta;
       string tag = StringFormat("CRT_FVG_%d", i);
       DrawRectangle(tag, g.time, g.gapTop, rightEdge, g.gapBottom, clr,
                     StringFormat("FVG %s (%.0f%% filled)", g.bullish ? "Bullish" : "Bearish", g.fillPct));
